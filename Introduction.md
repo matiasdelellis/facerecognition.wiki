@@ -5,7 +5,7 @@ Goal of this application is face detection and face extraction from user images,
 Image is worth thousand words:
 ![Face Recognition app in action](https://github.com/matiasdelellis/facerecognition/blob/master/doc/face-recognition-screenshot.png)
 
-Head over to [[requirements]] to see if your Nextcloud machine is powerful enough to drive underlying deep neural networks, or jump straight to [[installation]]. Take a look at [[usage]] if you want to see if Face Recognition app will fulfill your expectation before installing it.
+Head over to [[requirements & limitations|Requirements and Limitations]] to see if your Nextcloud machine is powerful enough to drive underlying deep neural networks, or jump straight to [[installation]]. Take a look at [[usage]] if you want to see if Face Recognition app will fulfill your expectation before installing it.
 
 While face recognition is not in the realm of science fiction anymore, there are still very few open-source solutions that are production ready. Face Recognition app utilizes [DLib](http://dlib.net/) which contains state of the art deep neural networks and precomputed models, for both face detection, face analysis and clustering.
 
