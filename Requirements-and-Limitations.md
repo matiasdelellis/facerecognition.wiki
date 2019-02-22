@@ -18,7 +18,7 @@ There are couple of limitations that you should be aware before installing FaceR
 * Supported Nextcloud versions are 14+
 * Only PHP 7.x is supported (no support for PHP 5.x)
 * We provide PDLib packages for Debian/Ubuntu only (if you are not on happy path, you will have to compile it yourself, as explained at [[Installation]] page)
-* Withouth GPU, face detection can take 2-4GB of RAM and can 40-120 seconds!
+* Without GPU, face detection can take 2-4GB of RAM and can last 40-120 seconds (depending on your CPU)!
 * There is no support for shared or external storage, but [we are working on it](https://github.com/matiasdelellis/facerecognition/issues/26)
 
 If you are OK with all this said above, head over to [[Installation]] page.
