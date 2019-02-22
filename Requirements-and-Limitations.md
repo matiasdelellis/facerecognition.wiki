@@ -6,7 +6,7 @@ FaceRecognition is using deep neural network approach to detect faces. For this 
 * Machine with CUDA-enabled GPU, or
 * Machine with *at least* 2 GB of RAM (4GB is preferred).
 
-Unfortunately, this leaves out Raspberry PIs, lot of VM configurations and lot of home desktop machines. If you are in this boat, we are sorry, but you cannot proceed (we do have [open issue to support HOG detector](https://github.com/matiasdelellis/facerecognition/issues/93) on our mind which should reduce machine specs, so subscribe there to be updated).
+Unfortunately, this leaves out Raspberry PIs, lot of VM configurations and lot of home desktop machines. If you are in this boat, we are sorry, but there is no point to proceeding (we do have [open issue to support HOG detector](https://github.com/matiasdelellis/facerecognition/issues/93) on our mind which should reduce machine specs, so subscribe there to be updated).
 
 If you want to leverage GPU, you have to be prepared to compile some dependencies manually (you have been warned:smile:). However, using GPU will mean that processing of one image will take 1-2 seconds, compared to 40-120 seconds without GPU! With lot of pictures, this can mean difference between 10 minutes for all your images and literally days.
 
