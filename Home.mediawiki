@@ -2,7 +2,7 @@ Welcome to the facerecognition wiki!
 
 [[Introduction]]
 
-[[Requirements]]
+[[Requirements and Limitations]]
 
 [[Installation]]
 
