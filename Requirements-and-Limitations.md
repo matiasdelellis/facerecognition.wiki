@@ -4,7 +4,7 @@ Although we put a lot of effort to make frictionless onboarding experience, Face
 
 FaceRecognition is using deep neural network approach to detect faces. For this reason, machines where this app can be executed should have have really good spec. You need to either have:
 * Machine with CUDA-enabled GPU, or
-* Machine with *at least* 2 GB (4GB is preferred).
+* Machine with *at least* 2 GB of RAM (4GB is preferred).
 
 Unfortunately, this leaves out Raspberry PIs, lot of VM configurations and lot of home desktop machines. If you are in this boat, we are sorry, but you cannot proceed (we do have [open issue to support HOG detector](https://github.com/matiasdelellis/facerecognition/issues/93) on our mind which should reduce machine specs, so subscribe there to be updated).
 
