@@ -6,6 +6,8 @@ Welcome to the facerecognition wiki!
 
 [[Installation]]
 
+[[Usage]]
+
 [[Functional spec]]
 
 [[Performance analysis of DLib’s CNN face detection]]
