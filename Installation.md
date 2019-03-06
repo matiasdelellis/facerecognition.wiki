@@ -4,22 +4,22 @@ OK, once you are sure you have all needed [[requirements|Requirements and Limita
 
 > (this section is not yet fully ready, please ignore it for now)
 
-Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for Debian-based systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and to install it:
+Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for some systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and to install it:
 
-Debian stretch
+### Debian stretch
 ```bash
-echo "deb [ allow-insecure=yes ] http://repo.delellis.com.ar stretch main" > /etc/apt/sources.list.d/20-pdlib.list
+echo "deb [trusted=yes] http://repo.delellis.com.ar stretch main" > /etc/apt/sources.list.d/20-pdlib.list
 apt update
 apt install php7.0-pdlib
 ```
 
-Ubuntu Xenial
+### Ubuntu Xenial
 ```bash
-echo "deb [ trusted=yes ] http://repo.delellis.com.ar xenial main" > /etc/apt/sources.list.d/20-pdlib.list
+echo "deb [trusted=yes] http://repo.delellis.com.ar xenial main" > /etc/apt/sources.list.d/20-pdlib.list
 apt update
 apt install php7.0-pdlib
 ```
-Fedora 28 onwards.
+### Fedora 28 onwards.
 ```bash
 dnf copr enable matias/dlib
 dnf install pdlib
