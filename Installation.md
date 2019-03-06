@@ -6,12 +6,24 @@ OK, once you are sure you have all needed [[requirements|Requirements and Limita
 
 Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for Debian-based systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and to install it:
 
+Debian stretch
 ```bash
-echo "deb [allow-insecure=yes] http://repo.delellis.com.ar/debian/pdlib ./" > /etc/apt/sources.list.d/pdlib.list
+echo "deb [ allow-insecure=yes ] http://repo.delellis.com.ar stretch main" > /etc/apt/sources.list.d/20-pdlib.list
 apt update
 apt install php7.0-pdlib
 ```
-(replace `php7.0` above with `php7.1` or `php7.2`, depending on which PHP version your Nextcloud is running on)
+
+Ubuntu Xenial
+```bash
+echo "deb [ trusted=yes ] http://repo.delellis.com.ar xenial main" > /etc/apt/sources.list.d/20-pdlib.list
+apt update
+apt install php7.0-pdlib
+```
+Fedora 28 onwards.
+```bash
+dnf copr enable matias/dlib
+dnf install pdlib
+```
 
 Once you did that, you can install FaceRecognition app from [Nextcloud app store](https://apps.nextcloud.com/).
 
