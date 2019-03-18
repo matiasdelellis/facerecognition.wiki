@@ -6,7 +6,7 @@ Contents
  [North star](#northstar)  
  [Architecture](#arch)  
  [Background processing](#background)  
- [User operations](#userop)  
+ [User operations](#userops)  
  [Administrative operations](#admin)  
  [Extended functionalities](#extfunctionalities)  
  [Proposed DB schema](#dbschema)  
