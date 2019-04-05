@@ -27,10 +27,9 @@ On my home server, for this test, I have 3016 images where our application found
 ```
 
 With this parameter, 271 groups of similar people were obtained, but let's concentrate only on how the application detects me, and the algorithm detected me in in 4 groups that have 620 faces.
-The primary group contains the majority of the faces grouping 398 faces with few mistakes, but the second group is essentially trash since there is no real person who has a majority there and I only appear on 8 faces. If we differentiate, we have 7.77% error (19 of 398 faces) in the first group, which can be considered acceptable, but if we take into account all the errors we have a 36.61% error (227 of 620 faces).
+The primary group contains the majority of the faces grouping 398 faces with few mistakes, but the second big group is essentially trash since there is no real person who has a majority there and I only appear on 8 faces. If we differentiate, we have 7.77% error (19 of 398 faces) in the first group, which can be considered acceptable, but if we take into account all the errors we have a 36.61% error (227 of 620 faces).
 
 #### Sensitivity 0.4:
-
 Change the sensitivity parameter. (Remember that you can do it from the setting panel as well).
 ```
 [matias@nube nextcloud]$ sudo -u apache php occ config:app:set facerecognition sensitivity --value 0.4
@@ -55,12 +54,11 @@ We run the command again with the new parameter:
 9/9 - Executing task UnlockTask (Release obtained lock)
 ```
 
-With this parameter, 721 groups of similar people were obtained.
-
-NEXT in revision..
-in 383 faces and 42 different groups, with a main group of 326 faces that has no error, and in the smaller groups, he only confused me twice, once with a statue (WTF?. Well, these things happen) and again with a friend. This represents a 0.52% error.
-Note that the individual groups are those that could not be grouped together. Since using a sensitivity of 0.4, only groups very similar descriptors. But the important thing is that it does not group it with erroneous people either.
+With this parameter, 721 groups of similar people were obtained, but the algorithm detected me in in 42 groups that have 395 faces. This time only confused me twice (..and certainly the image with which he compares it is not very good either). This represents a 0.50% error.
+Note that the individual groups are those that could not be grouped together. Since using a sensitivity of 0.4, only groups so very similar descriptors. But the important thing is that it does not group it with erroneous people either.
 
 #### Comparation
-![Comparison of sensitivities](https://services.delellis.com.ar/data/public/Face-recognition-0_4-VS-0_5-Thumb.jpeg)
-[Full image to see comparation](https://services.delellis.com.ar/data/public/Face-recognition-0_4-VS-0_5.jpeg)
+![facerecognition-sensitivity-0_5](https://user-images.githubusercontent.com/733715/55640137-60639180-57a1-11e9-8f47-fa263d181f4f.jpeg)
+
+![facerecognition-sensitivity-0_4](https://user-images.githubusercontent.com/733715/55640209-89842200-57a1-11e9-9f7c-909de4faee74.jpeg)
+
