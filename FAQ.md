@@ -9,3 +9,13 @@ The memory is shared between this application, and any process that is running i
 If you can not improve this, or release unnecessary processes from the system, you probably should not use this application
 
 See [[Performance analysis of DLib’s CNN face detection]] to better understand the use of memory.
+
+***
+
+**Q:** Process stops with a message: `Error PHP imagecreatefromjpeg(): gd-jpeg: JPEG library reports unrecoverable error`
+
+**A**: This is knows issue in libgd library. It can be solved by upgrading it to version >=2.2. If you are on Debian-based system, try:
+
+    sudo apt-get --only-upgrade install libgd3
+
+For reference, here is our [internal issue on this](https://github.com/matiasdelellis/facerecognition/issues/149), and here is [libgd fix](https://github.com/libgd/libgd/pull/346).
