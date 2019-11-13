@@ -2,7 +2,7 @@
 
 **Q:** I have some folders in which are images that I don't want to be analyzed, I want them ignored and skipped.
 
-**A:** If you have cases like this, put empty file named `.nomedia` in root folder that you want ignored. As soone as you put it and you run next analysis, FaceRecognition app will wipe any faces found in that folder and all subfolders of that folder and run clustering again. This will affect all images in this and all subfolders of it. If/when you remove file `.nomedia` from there, on next analysis will all images be reprocessed again. Unfortunately, you cannot skip/ignore individual images, we support only ignoring folders.
+**A:** If you have cases like this, put empty file named `.nomedia` in root folder that you want ignored. As soon as you put it and you run next analysis, FaceRecognition app will wipe any faces found in that folder and all subfolders of that folder and run clustering again. This will affect all images in this and all subfolders of it. If/when you remove file `.nomedia` from there - all images will be reprocessed again on next analysis. Unfortunately, you cannot skip/ignore individual images, we support only ignoring folders.
 
 ***
 
