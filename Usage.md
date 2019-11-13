@@ -25,3 +25,9 @@ In the side panel of the file application, a 'Persons' tab is added where you ca
 
 ### Note:
  * Clicking on the 3-point icon that is next to the name will show you the option to rename this person.
+
+## Ignoring specific folders
+
+If you want to ignore specific folders, so that images in those folders are not being processed (not being analyzed for faces), put empty file named .nomedia in root folder that you want ignored. As soon as you put it and you run next analysis, FaceRecognition app will wipe any faces found in that folder and all subfolders of that folder and run clustering again. This will affect all images in root folder and all subfolders of root folder. If/when you want to start processing images from these folder again, simply remove file .nomedia file - all images will be reprocessed again on next analysis
+
+Unfortunately, you cannot skip/ignore individual images, we support only ignoring folders.
