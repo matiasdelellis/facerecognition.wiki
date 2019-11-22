@@ -24,6 +24,7 @@ apt install php7.0-pdlib
 dnf copr enable matias/dlib
 dnf install pdlib
 ```
+**NOTE:** You can use real test of these components using the following [tool](https://github.com/matiasdelellis/pdlib-min-test-suite). If this test passes correctly, you can continue with the installation of the application knowing that you really meet the requirements.
 
 Once you did that, you can install FaceRecognition app from [Nextcloud app store](https://apps.nextcloud.com/).
 
@@ -76,6 +77,8 @@ If everything is working, you will see one line after you execute this:
 $ php -m | grep pdlib
 pdlib
 ```
+
+**NOTE:** You can use real test of these components using the following [tool](https://github.com/matiasdelellis/pdlib-min-test-suite). If this test passes correctly, you can continue with the installation of the application knowing that you really meet the requirements.
 
 ## Install FaceRecognition app
 
