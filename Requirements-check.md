@@ -2,47 +2,63 @@
 
 We understand that the complexity of this application is in its dependencies. On this page we will try to summarize some basic checks, to know if you meet the basic requirement.
 
-### dlib:
+For this we write a small tool so you can make sure you meet the requirements.
+ * https://github.com/matiasdelellis/pdlib-min-test-suite
 
-**Make sure it is installed**
 
-```
-$ pkg-config --cflags dlib-1 
--I/usr/include/libpng16
-```
-
-**Test dlib**
-
-We suggest to test the installation of dlib using its python examples.
- * https://github.com/davisking/dlib/blob/master/python_examples/face_clustering.py
-
-```
-[facerecognition]$ wget https://raw.githubusercontent.com/davisking/dlib/master/python_examples/face_clustering.py
-[facerecognition]$ mkdir output
-[matias@nube facerecognition]$ python3 face_clustering.py vendor/models/1/shape_predictor_5_face_landmarks.dat vendor/models/1/dlib_face_recognition_resnet_model_v1.dat tests/assets/ output
-Processing file: tests/assets/black.jpg
-Number of faces detected: 0
-Processing file: tests/assets/lenna.jpg
-Number of faces detected: 1
-Number of clusters: 1
-Biggest cluster id number: 0
-Number of faces in biggest cluster: 1
-Indices of images in the biggest cluster: [0]
-Saving faces in largest cluster to output folder...
-[facerecognition]$ ls output/
-face_0.jpg
-```
-Hopefully, if the installation of dlib is correct you would not have any errors, and you would get a face in this directory.
-
-### pdlib: PHP binding of dlib
-
-**Make sure it is installed**
-
-```
-[facerecognition]$ php -m | grep pdlib
-pdlib
+### How to test:
+```bash
+[matias@nube ~]$ git clone https://github.com/matiasdelellis/pdlib-min-test-suite.git
+Clonando en 'pdlib-min-test-suite'...
+remote: Enumerating objects: 9, done.
+remote: Counting objects: 100% (9/9), done.
+remote: Compressing objects: 100% (9/9), done.
+remote: Total 9 (delta 0), reused 9 (delta 0), pack-reused 0
+Desempaquetando objetos: 100% (9/9), listo.
+[matias@nube ~]$ cd pdlib-min-test-suite/
 ```
 
-If it returns `pdlib` the module is installed and loaded correctly.
+```bash
+[matias@nube pdlib-min-test-suite]$ make php-test
+php scripts/face_detect.php
+Welcome to pdlib min test suite for Facerecognition app
 
-**Test pdlib**
+First we try to open the models... Done
+
+Processing file: input/Big Bang Theory.jpg
+Number of faces detected: 7
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Processing file: input/Big Bang Theory.png
+Number of faces detected: 7
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+Face landmarks... Done
+Face descriptor... Done
+```
+If you have no errors, you can work with our application. :grimacing: 
+
+Please, but if you have any errors, this tool can do much more than that, and we suggest you see its documentation and report errors or ask for help there.
+
