@@ -92,6 +92,13 @@ cd facerecognition/
 make
 ```
 
+Finally you must install the models. Within the nextcloud folder you must execute the following command your HTTP user user.
+```bash
+cd nextcloud/  # or whatever your path to Nextcloud is
+sudo -u httpd occ face:setup
+```
+
+
 If you have it manually installed and want to update to latest from master:
 ```bash
 cd nextcloud/apps/facerecognition/
