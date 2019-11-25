@@ -82,7 +82,7 @@ pdlib
 
 ## Install FaceRecognition app
 
-In general, there is no need to install FaceRecognition from source, please use [Nextcloud app store](https://apps.nextcloud.com/). This is needed only if you want to change source code and to contribute (in which case - big welcome!:smile:). Here is how you can install it on Ubuntu:
+In general, there is no need to install FaceRecognition from source, please use [Nextcloud app store](https://apps.nextcloud.com/apps/facerecognition). This is needed only if you want to change source code and to contribute (in which case - big welcome!:smile:). Here is how you can install it on Ubuntu:
 
 ```bash
 sudo apt-get install git-core composer
@@ -92,12 +92,12 @@ cd facerecognition/
 make
 ```
 
-Finally you must install the models. Within the nextcloud folder you must execute the following command your HTTP user user.
+After you have installed app, you must install the models. Within the Nextcloud folder, you must execute the following command with your HTTP user:
+
 ```bash
 cd nextcloud/  # or whatever your path to Nextcloud is
-sudo -u httpd occ face:setup
+sudo -u httpd occ face:setup # or ./occ face:setup
 ```
-
 
 If you have it manually installed and want to update to latest from master:
 ```bash
