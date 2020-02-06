@@ -92,11 +92,12 @@ cd facerecognition/
 make
 ```
 
-After you have installed app, you must install the models. Within the Nextcloud folder, you must execute the following command with your HTTP user:
+After installing the application and enable it, you must install the models. Within the Nextcloud folder, you must execute the following command with your HTTP user:
 
 ```bash
 cd nextcloud/  # or whatever your path to Nextcloud is
-sudo -u httpd occ face:setup # or ./occ face:setup
+sudo -u www-data php occ app:enable facerecognition # or ./occ app:enable facerecognition
+sudo -u www-data php occ face:setup # or ./occ face:setup
 ```
 
 If you have it manually installed and want to update to latest from master:
