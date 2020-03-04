@@ -4,9 +4,25 @@ We refer simply as a Model to the set of Neural Networks Models trained to detec
 ## Model 1
 This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_network) face detector, and another model as [5-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor that allows aligning the faces to improve its descriptor. Finally use a [Resnet](https://en.wikipedia.org/wiki/Residual_neural_network) model to get the face descriptor that is used to group similar faces.
 
+**Model Files:**
+* [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
+* [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
+* [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
+
 ## Model 2
 It uses the same CNN network for face detection, but use a [68-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor model to align the faces. Having this data, you can infer more information as pose estimation, expressions, drowsiness, or 3D reconstruction. This is outside the objectives of the application, but there is an API to use this information. Finally, it also uses the same resnet to get the descriptors of the faces.
 
+**Model Files:**
+* [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
+* [shape_predictor_68_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_68_face_landmarksdatbz2)
+* [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
+
 ## Model 3
+Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_of_oriented_gradients) face detector included internally in dlib, and same landmark predictor and resnet of Model 1
+
+**Model Files:**
+* [Buil-In Dlib HoG](https://github.com/davisking/dlib/blob/master/dlib/image_processing/frontal_face_detector.h)
+* [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
+* [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ## Comparison
