@@ -29,7 +29,7 @@ Well. As it can take a long time, and I admit that it is not so easy, we do ever
 NETDATAHOST='http://localhost:19999'
 NCUSER='user'
 
-MINMODEL='3'
+MINMODEL='1'
 MAXMODEL='3'
 
 MINSIDE='400'
@@ -69,7 +69,7 @@ for ((i=${MINMODEL} ; i <= ${MAXMODEL} ; i++)); do
 done
 ```
 ### Run as:
-`sudo -u apache bash test-facerecognition.sh`
+`sudo -u apache bash test-facerecognition.sh #Replace with your service user!. ie www-data` 
 
 ### Result:
 
@@ -201,4 +201,4 @@ Area | Width | Heigh | Faces (Model 2) | Memory (Model 2) | Time (Model 2) | Fac
 * With an image of 577x433 CNN has an average time of 4.51 seconds against 16.90 of HOG with 1501x1126. Again almost 4 times slower to get the same results.
 * With an image of 577x433 CNN use 1.172,14 MB of ram against 117Mb of HOG for any size. HOG still has a ridiculous memory consumption, but 1172 MB of CNN is more than acceptable. Therefore, in terms of memory obviously HOG is much better, but CNN is fully usable.
 
-Finally, in general I would recommend using CNN68 with small images, and HOG with larger images only if it is absolutely necessary.
+Finally, in general I would recommend using CNN68 with small images, and HOG with larger images only if it is absolutely necessary..
