@@ -26,4 +26,5 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ## Comparison
-There is some linearity between the area of the images and memory consumption of CNN models, so we take as reference the area of the image.
+
+https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models
