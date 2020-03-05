@@ -68,6 +68,41 @@ for ((i=${MINMODEL} ; i <= ${MAXMODEL} ; i++)); do
 	done
 done
 ```
+### Run as:
+`sudo -u apache bash test-facerecognition.sh`
 
-**Run as:* `sudo -u apache bash test-facerecognition.sh`
+### Result:
 
+It results in 3 csv files with the main statistics, which we share here:
+
+```
+[matias@nube nextcloud]$ cat model-1.csv 
+AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
+160000,2.905,793.3242,599,338
+250000,4.412,1135.3633,779,445
+360000,6.135,1536.0508,889,454
+490000,8.226,2037.832,955,492
+640000,10.992,2622.656,965,497
+810000,13.832,3275.984,975,484
+1000000,17.018,3979.73,975,473
+1210000,20.427,4752.957,988,498
+1440000,24.284,5628.828,988,502
+1690000,28.518,6522.82,988,503
+
+[matias@nube nextcloud]$ cat model-3.csv 
+AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
+160000,3.021,112.94141,144,84
+250000,4.091,122.96875,273,117
+360000,5.543,101.48047,384,166
+490000,7.175,130.17188,458,192
+640000,9.124,116.25781,537,210
+810000,11.288,119.52344,598,235
+1000000,13.594,118.92969,647,266
+1210000,16.394,116.90625,684,272
+1440000,18.799,120.18359,696,286
+1690000,16.901,116.23828,710,290
+```
+
+### Contextualizing result
+
+The idea is to compare the models, so have to compare the same columns.
