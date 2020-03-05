@@ -26,5 +26,12 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ## Comparison
+For details read the article [Comparative-analysis-of-the-models](https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models), but here we reproduce the main conclusions.
 
-https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models
+Comparation | MODEL 1 (CNN5) | MODEL 1 (CNN68) | MODEL 3 (HOG)
+-- | -- | -- | --
+Faces Detected | Can find faces with very small images. | It uses the same face detector as model 1, therefore it has the same result. | Needs larger images to get the same results.
+Memory consumption | Memory consumption increases linearly according to the size of the image used. | Memory consumption increases linearly according to the size of the image used. Exactly the same as as Model 1. | Memory consumption is stable at around 100Mb regardless of the image analyzed.
+Processing time | Processing time increases linearly according to the area of the image | It is exactly the same as Model 1 | It is slightly smaller than models 1 and 2
+
+
