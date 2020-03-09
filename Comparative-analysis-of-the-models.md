@@ -32,9 +32,9 @@ NCUSER='user'
 MINMODEL='1'
 MAXMODEL='3'
 
-MINSIDE='400'
-MAXSIDE='1300'
-DELTASIDE='100'
+MINSIDE='800'
+MAXSIDE='2600'
+DELTASIDE='200'
 
 for ((i=${MINMODEL} ; i <= ${MAXMODEL} ; i++)); do
 
@@ -76,7 +76,7 @@ done
 It results in 3 csv files with the main statistics which we share here:
 
 ```
-[matias@nube nextcloud]$ cat model-1.csv 
+[matias@nube ~]$ cat model-1.csv 
 AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
 160000,2.905,793.3242,599,338
 250000,4.412,1135.3633,779,445
@@ -88,21 +88,19 @@ AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
 1210000,20.427,4752.957,988,498
 1440000,24.284,5628.828,988,502
 1690000,28.518,6522.82,988,503
-
-[matias@nube nextcloud]$ cat model-2.csv 
+[matias@nube ~]$ cat model-2.csv 
 AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
 160000,2.937,805.0469,599,338
 250000,4.514,1172.1367,779,445
 360000,6.306,1548.707,889,454
 490000,8.463,2053.75,955,492
-640000,11.040,2666,037,965,497
+640000,11.040,null,965,497
 810000,13.846,3278.324,975,484
 1000000,16.948,3986.047,975,473
 1210000,20.135,4764.246,988,498
 1440000,24.262,5632.656,988,502
-1690000,28.167,6575.504,988,49
-
-[matias@nube nextcloud]$ cat model-3.csv 
+1690000,28.167,6575.504,988,499
+[matias@nube ~]$ cat model-3.csv 
 AREA,AVGTIME,MAXMEMORY,FACES,PERSONS
 160000,3.021,112.94141,144,84
 250000,4.091,122.96875,273,117
@@ -124,58 +122,57 @@ The idea is to compare the models, so have to compare the same columns.
 
 Area | Model 1 | Model 2 | Model 3
 -- | -- | -- | --
-160.000 | 599,00 | 599,00 | 144,00
-250.000 | 779,00 | 779,00 | 273,00
-360.000 | 889,00 | 889,00 | 384,00
-490.000 | 955,00 | 955,00 | 458,00
-640.000 | 965,00 | 965,00 | 537,00
-810.000 | 975,00 | 975,00 | 598,00
-1.000.000 | 975,00 | 975,00 | 647,00
-1.210.000 | 988,00 | 988,00 | 684,00
-1.440.000 | 988,00 | 988,00 | 696,00
-1.690.000 | 988,00 | 988,00 | 710,00
+640.000 | 601 | 599 | 537
+1.000.000 | 785 | 779 | 647
+1.440.000 | 897 | 889 | 696
+1.960.000 | 957 | 955 | 727
+2.560.000 | 967 | 965 | 738
+3.240.000 | 976 | 975 | 735
+4.000.000 | 980 | 975 | 730
+4.840.000 | 987 | 988 | 735
+5.760.000 | 993 | 988 | 737
+6.760.000 | 994 | 988 | 735
 
-![Faces Detected](https://user-images.githubusercontent.com/733715/75980509-5cfcec80-5ec1-11ea-9166-a68f7c4b7b58.png)
+![Faces Detected](https://user-images.githubusercontent.com/733715/76263848-c3c23300-623e-11ea-9eda-850066e68199.png)
 
-**Max Memory consumition**
+**Maximum memory consumption**
 
 Area | Model 1 | Model 2 | Model 3
 -- | -- | -- | --
-160.000 | 793,32 | 805,05 | 112,94
-250.000 | 1.135,36 | 1.172,14 | 122,97
-360.000 | 1.536,05 | 1.548,71 | 101,48
-490.000 | 2.037,83 | 2.053,75 | 130,17
-640.000 | 2.622,66 | 2.666,04 | 116,26
-810.000 | 3.275,98 | 3.278,32 | 119,52
-1.000.000 | 3.979,73 | 3.986,05 | 118,93
-1.210.000 | 4.752,96 | 4.764,25 | 116,91
-1.440.000 | 5.628,83 | 5.632,66 | 120,18
-1.690.000 | 6.522,82 | 6.575,50 | 116,24
+640.000 | 748,92 | 805,05 | 120,95
+1.000.000 | 1.076,11 | 1.172,14 | 102,18
+1.440.000 | 1.474,38 | 1.548,71 | 113,62
+1.960.000 | 1.972,52 | 2.053,75 | 128,54
+2.560.000 | 2.584,01 | 2.584,92 | 134,02
+3.240.000 | 3230,22 | 3.278,32 | 142,68
+4.000.000 | 3.943,64 | 3.986,05 | 146,13
+4.840.000 | 4.707,66 | 4.764,25 | 150,22
+5.760.000 | 5.580,12 | 5.632,66 | 162,84
+6.760.000 | 6.480,95 | 6.575,50 | 183,54
 
-![Max. Memory](https://user-images.githubusercontent.com/733715/75980488-50789400-5ec1-11ea-93d9-dfd92473a555.png)
+![Max. Memory](https://user-images.githubusercontent.com/733715/76263874-d8063000-623e-11ea-9bd5-c253b207b74a.png)
 
 **Processing time**
 
 Area | Model 1 | Model 2 | Model 3
 -- | -- | -- | --
-160.000 | 2,91 | 2,94 | 3,02
-250.000 | 4,41 | 4,51 | 4,09
-360.000 | 6,14 | 6,31 | 5,54
-490.000 | 8,23 | 8,46 | 7,18
-640.000 | 10,99 | 11,04 | 9,12
-810.000 | 13,83 | 13,85 | 11,29
-1.000.000 | 17,02 | 16,95 | 13,59
-1.210.000 | 20,43 | 20,14 | 16,39
-1.440.000 | 24,28 | 24,26 | 18,80
-1.690.000 | 28,52 | 28,17 | 21,27
+640.000 | 2,91 | 2,94 | 9,18
+1.000.000 | 4,43 | 4,51 | 13,59
+1.440.000 | 6,33 | 6,31 | 16,40
+1.960.000 | 8,34 | 8,46 | 25,37
+2.560.000 | 11,20 | 11,04 | 32,65
+3.240.000 | 13,73 | 13,85 | 34,58
+4.000.000 | 17,09 | 16,95 | 50,51
+4.840.000 | 20,86 | 20,14 | 60,07
+5.760.000 | 24,76 | 24,26 | 54,68
+6.760.000 | 28,96 | 28,17 | 63,98
 
-![Processing time](https://user-images.githubusercontent.com/733715/75980497-566e7500-5ec1-11ea-9d6d-e43fe30d39a2.png)
+![Processing time](https://user-images.githubusercontent.com/733715/76263903-e94f3c80-623e-11ea-9b09-782762f56512.png)
 
 ### First conclusions
 
-* The model 1 and model 2, practically result in exactly the same results. Therefore, between both models we **recommend model 2** that offers more information with the requirements.
-* It is true that Model 3 practically does not consume memory, however it is equally slow than Model 1 with worse results.
-
+* The model 1 and model 2, practically result in exactly the same results. Therefore, between both models we **recommend model 2** that offers more information with the same requirements.
+* It is true that Model 3 practically does not consume memory, but with the same image it is much slower and only finds 73% of faces.
 
 However, the most interesting thing IMHO is to compare when HOG ties the worst CNN result. 
 
