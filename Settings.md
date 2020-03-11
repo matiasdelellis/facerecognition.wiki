@@ -2,6 +2,10 @@ The administrator has access to a settings panel where can configure parameters 
 
 ![Setting Admin](https://user-images.githubusercontent.com/733715/70991924-4ce62580-20a7-11ea-9f6e-18a6c93b10e0.png)
 
+## Temporary files
+During analysis, temporary files are used to ensure homogeneity between all images. Small images allow a quick analysis, but you can lose the smallest faces of your photos. Large images can improve the results, but the analysis will be slower. See https://github.com/matiasdelellis/facerecognition/wiki/Models#comparison for details.
+
+
 ## Hidden settings.
 There are some preferences that are not exported to the admin panel because they are advanced or experimental.
 * `handle-shared-files:` This _boolean_ option add support to analyze shared files. There is discussion about whether we should analyze files shared by other users, but the fundamental reason for disabling this option by default is performance. In order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth.
