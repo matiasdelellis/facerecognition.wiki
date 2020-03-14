@@ -7,6 +7,7 @@ Ideally, you will want to use precompiled libraries. We prepared PDLib PHP libra
 ## Ubuntu Bionic
 ```bash
 echo "deb https://repo.delellis.com.ar bionic bionic" > /etc/apt/sources.list.d/20-pdlib.list
+wget -qO - https://repo.delellis.com.ar/repo.gpg.key | sudo apt-key add -
 apt update
 apt install php7.0-pdlib
 ```
@@ -24,6 +25,7 @@ Nextcloud increased the [PHP requirements](https://docs.nextcloud.com/server/lat
 ### Ubuntu Xenial
 ```bash
 echo "deb https://repo.delellis.com.ar xenial xenial" > /etc/apt/sources.list.d/20-pdlib.list
+wget -qO - https://repo.delellis.com.ar/repo.gpg.key | sudo apt-key add -
 apt update
 apt install libdlib-dev
 ```
@@ -31,6 +33,7 @@ apt install libdlib-dev
 ### Debian stretch
 ```bash
 echo "deb https://repo.delellis.com.ar stretch stretch" > /etc/apt/sources.list.d/20-pdlib.list
+wget -qO - https://repo.delellis.com.ar/repo.gpg.key | sudo apt-key add -
 apt update
 apt install libdlib-dev
 ```
