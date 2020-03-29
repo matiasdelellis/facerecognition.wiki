@@ -3,7 +3,7 @@ Face Recognition that implements a basic facial recognition system integrated di
 Goal of this application is face detection and face extraction from user images, analysis of those faces and their clustering into groups of persons. On top of these information, Face Recognition application is providing additional functionalities, all with built-in privacy of Nextcloud. You can think of it as Google Photos, but for faces only (not detecting objects…) and in such way that your images never leave your Nextcloud instance:smile:
 
 Image is worth thousand words:
-![Face Recognition app in action](https://github.com/matiasdelellis/facerecognition/blob/master/doc/face-recognition-screenshot.png)
+![Face Recognition app in action](https://github.com/matiasdelellis/facerecognition/blob/master/screenshots/facerecognition-clusters-view.jpg)
 
 Head over to [[requirements & limitations|Requirements and Limitations]] to see if your Nextcloud machine is powerful enough to drive underlying deep neural networks, or jump straight to [[installation]]. Take a look at [[usage]] if you want to see if Face Recognition app will fulfill your expectation before installing it.
 
