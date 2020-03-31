@@ -25,6 +25,8 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 * [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
+**NOTE:** This model depends on a new version of pdlib that has not been released yet. They must compile pdlib again from https://github.com/matiasdelellis/pdlib/tree/improve-hog
+
 ## Comparison
 For details read the article [Comparative-analysis-of-the-models](https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models), but here we reproduce the main conclusions.
 
