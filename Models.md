@@ -8,7 +8,7 @@ You can list and install the models using the command `occ face:setup -m|--model
 This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_network) face detector, and another model as [5-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor that allows aligning the faces to improve its descriptor. Finally use a [Resnet](https://en.wikipedia.org/wiki/Residual_neural_network) model to get the face descriptor that is used to group similar faces.
 
 #### Requirements:
-* 1 GB RAM assigned as maximum memory of PHP process
+* 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
 * [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
@@ -19,7 +19,8 @@ This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_netwo
 It uses the same CNN network for face detection, but use a [68-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor model to align the faces. Having this data, you can infer more information as pose estimation, expressions, drowsiness, or 3D reconstruction. This is outside the objectives of the application, but there is an API to use this information. Finally, it also uses the same resnet to get the descriptors of the faces.
 
 #### Requirements:
-* 1 GB RAM assigned as maximum memory of PHP process
+* 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
+
 
 #### Model Files:
 * [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
@@ -31,6 +32,7 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 
 #### Requirements:
 * pdlib >= 1.0.1 **[1]**
+* 128 MB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
 * [Buil-In Dlib HoG](https://github.com/davisking/dlib/blob/master/dlib/image_processing/frontal_face_detector.h)
