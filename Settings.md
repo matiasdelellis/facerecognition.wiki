@@ -1,6 +1,16 @@
+# Settings
+
 The administrator has access to a settings panel where can configure parameters of the analysis and clustering of the faces.
 
 ![Setting Admin](https://user-images.githubusercontent.com/733715/70991924-4ce62580-20a7-11ea-9f6e-18a6c93b10e0.png)
+
+## Sensitivity
+
+The sensitivity determines how different the faces can be to continue to be considered as the same person. For details and advanced information read the documentation about [Sensitivity](https://github.com/matiasdelellis/facerecognition/wiki/Sensitivity).
+
+## Minimum confidence
+
+The minimum confidence determines how reliable must be a face detection to try to group it. Blurred or misaligned faces would have a confidence closer to 0.0, and the best images close to 1.0. For details and advanced information read the documentation about [Confidence](https://github.com/matiasdelellis/facerecognition/wiki/Confidence).
 
 ## Temporary files
 
@@ -11,10 +21,14 @@ Note that this setting is limited by the [PHP memory limit](https://github.com/m
 ## Hidden settings.
 
 There are some preferences that are not exported to the admin panel because they are advanced or experimental.
-* `handle-shared-files:` This _boolean_ option add support to analyze shared files. There is discussion about whether we should analyze files shared by other users, but the fundamental reason for disabling this option by default is performance. In order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth.
+
+* `handle_shared_files:` This _boolean_ option add support to analyze shared files. There is discussion about whether we should analyze files shared by other users, but the fundamental reason for disabling this option by default is performance. In order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth.
+* `handle_external_files:` This _boolean_ option add support to analyze external files. Note that in order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth and therefore it is disabled by default.
 * `min_image_size:` This _numerical_ option indicates the minimum width or height to analyze any image which is 512 by default.
 * `max_image_area:` This _numerical_ option overlays the memory configuration, indicating exactly the image size used for the analysis. You can use very small sizes to quickly analyze your entire collection for testing.
 
 ### Configure it:
-* `sudo -u apache php occ config:app:set facerecognition handle-shared-files --value true`
-* `sudo -u apache php occ config:app:set facerecognition max_image_area --value 786432`
+
+* `occ config:app:set facerecognition max_image_area --value 786432`
+* `occ config:app:set facerecognition handle_external_files --value true`
+* `occ config:app:set facerecognition handle_shared_files --value false`
