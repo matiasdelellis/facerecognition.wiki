@@ -23,8 +23,10 @@ You can verify if the cron job has been added and scheduled by executing:
 
 Which returns:
 
-`[snip]`
-`*/15  *  *  *  * php -f /var/www/nextcloud/cron.php`
+```
+[snip]
+*/30 * * * * php -f /var/www/nextcloud/occ face:background_job -t 900
+```
 
 **_Note_** _On some systems it might be required to call php-cli instead of php._
 
