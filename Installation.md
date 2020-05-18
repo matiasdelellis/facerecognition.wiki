@@ -112,7 +112,7 @@ After installing the application and enable it, you must install the models. Wit
 ```bash
 cd nextcloud/  # or whatever your path to Nextcloud is
 sudo -u www-data php occ app:enable facerecognition # or ./occ app:enable facerecognition
-sudo -u www-data php occ face:setup # or ./occ face:setup
+sudo -u www-data php occ face:setup -m MODEL_ID # or ./occ face:setup -m MODEL_ID
 ```
 
 If you have it manually installed and want to update to latest from master:
