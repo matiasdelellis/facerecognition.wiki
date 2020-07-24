@@ -14,5 +14,7 @@ Surely you will still recognize the character, but observe how as you shrink you
 
 Up to 125px (13.36% in my tests with real photos.) probably has enough detail to speak of a quality comparison. Up to 60px (2.32% in my tests), you can still recognize it, and our recognition model will still work well, but you will notice the lack of detail. If you have similar people, there are possibilities that start to get confused.
 
+Going to the extreme, nobody can believe that with a 30x30px face you can reliably recognize someone. And these are the cases that we want to avoid with this setting.
+
 
 
