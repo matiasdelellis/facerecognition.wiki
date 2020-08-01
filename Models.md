@@ -15,8 +15,8 @@ This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_netwo
 * [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
-### Model 2
-It uses the same CNN network for face detection, but use a [68-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor model to align the faces. Having this data, you can infer more information as pose estimation, expressions, drowsiness, or 3D reconstruction. This is outside the objectives of the application, but there is an API to use this information. Finally, it also uses the same resnet to get the descriptors of the faces.
+### Model 2 (Discouraged)
+It uses the same CNN network for face detection, but use a [68-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor model to align the faces. Having this data, you can infer more information as pose estimation, expressions, drowsiness, or 3D reconstruction, however, it is outside the objectives of the application, and was discovered that it negatively affects the quality of the clustering of faces (See https://github.com/matiasdelellis/facerecognition/pull/294#issuecomment-657324077). Thus, its use is discouraged unless you specifically want this information. Finally, it also uses the same resnet to get the descriptors of the faces.
 
 #### Requirements:
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
