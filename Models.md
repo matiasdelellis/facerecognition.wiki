@@ -21,7 +21,6 @@ It uses the same CNN network for face detection, but use a [68-point landmarks](
 #### Requirements:
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
-
 #### Model Files:
 * [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
 * [shape_predictor_68_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_68_face_landmarksdatbz2)
@@ -31,7 +30,7 @@ It uses the same CNN network for face detection, but use a [68-point landmarks](
 Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_of_oriented_gradients) face detector included internally in dlib, and same landmark predictor and resnet of Model 1
 
 #### Requirements:
-* pdlib >= 1.0.1 **[1]**
+* pdlib >= 1.0.1
 * 128 MB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
@@ -39,7 +38,17 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 * [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
-**[1] NOTE:** This model depends on a new version of pdlib that has not been released yet. They must compile pdlib again from https://github.com/matiasdelellis/pdlib/tree/improve-hog
+### Model 4
+This model extends the model 1, doing a face validation with the Hog detector. Use the model 1 face detector to find as many faces as possible. However, we found that there are some faces that can cause problems, and these are correctly ignored by the HOG detector. Therefore, we go back to looking for faces using the HOG detector, to avoid grouping the faces that can cause problems.
+
+#### Requirements:
+* 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
+
+#### Model Files:
+* [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
+* [Buil-In Dlib HoG](https://github.com/davisking/dlib/blob/master/dlib/image_processing/frontal_face_detector.h)
+* [shape_predictor_5_face_landmarks.dat](https://github.com/davisking/dlib-models#shape_predictor_5_face_landmarksdatbz2)
+* [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ## Comparison
 For details read the article [Comparative-analysis-of-the-models](https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models), but here we reproduce the main conclusions.
