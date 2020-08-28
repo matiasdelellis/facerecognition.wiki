@@ -17,7 +17,7 @@ Loaded Configuration File:         /etc/php/7.0/cli/php.ini
 ### Check current value:
 ```
 matias@services:~$ php -i | grep memory_limit
-memory_limit => 128MB => 128MB
+memory_limit => 128M => 128M
 ```
 
 ### Change value
@@ -31,8 +31,8 @@ matias@services:~$ diff -u /etc/php/7.0/cli/php.ini.bak /etc/php/7.0/cli/php.ini
  
  ; Maximum amount of memory a script may consume (128MB)
  ; http://php.net/memory-limit
--memory_limit = 128MB
-+memory_limit = 2048MB
+-memory_limit = 128M
++memory_limit = 2048M
  
  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
  ; Error handling and logging ;
@@ -48,8 +48,9 @@ matias@services:~$ sudo systemctl restart php7.0-fpm.service nginx.service `
 
 ```
 matias@services:~$ php -i | grep memory_limit
-memory_limit => 2048MB => 2048MB
+memory_limit => 2048M => 2048M
 ```
 
 ### Documentation:
-* http://php.net/memory-limit
+* [Official memory-limit documentation](https://php.net/memory-limit)
+* [Suffix format for memory values](https://www.php.net/manual/en/faq.using.php#faq.using.shorthandbytes)
