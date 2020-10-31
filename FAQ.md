@@ -1,12 +1,18 @@
 # Frequently asked questions (FAQ)
 
-**Q:** Do I need to have GPU?
+### Q: Do I need to have GPU?
 
 **A:** GPU is absolutely **not** required, but it will dramatically speed up analysis (50x-100x!). We suggest you start first without it and see if you need it. Also, getting GPU to work is not straightforward, you will need to recompile DLib yourself (with CUDA libraries installed on your system) to take advantage of GPU processing. Head over to [Installation (Hard way)](https://github.com/matiasdelellis/facerecognition/wiki/Installation#hard-way) to read more how to install all dependencies yourself. This [SO question](https://stackoverflow.com/questions/49841147/why-i-get-dlib-isnt-going-to-use-cuda-when-i-compile-dlib-python-interface) be good starting resource if you are struggling getting DLib with CUDA (ignore Python parts, you don't need that).
 
 ***
 
-**Q:** How much memory do I need to run this app? 
+### Q: Facerecognition ignore shared files, external storage, or group folders.
+
+**A:** By default, these file types are ignored. There is a lot of discussion about whether we should analyse the images of other users, but the fundamental reason for disabling this option by default is performance. In order to analyse these images we must obtain a local copy of each file, consuming a large bandwidth. See our documentation about [advanced settings](https://github.com/matiasdelellis/facerecognition/wiki/Settings#hidden-settings) to enable it.
+
+***
+
+### Q: How much memory do I need to run this app? 
 
 **A:** If you run with GPU (see previous question), doesn't really matter. In this case, 1-2GB should be enough.
 
@@ -18,13 +24,13 @@ Check out [Hardware requirements](https://github.com/matiasdelellis/facerecognit
 
 ***
 
-**Q:** I have some folders in which are images that I don't want to be analyzed, I want them ignored and skipped.
+### Q: I have some folders in which are images that I don't want to be analyzed, I want them ignored and skipped.
 
 **A:** If you have cases like this, put empty file named `.nomedia` in root folder that you want ignored. As soon as you put it and you run next analysis, FaceRecognition app will wipe any faces found in that folder and all subfolders of that folder and run clustering again. This will affect all images in this and all subfolders of it. If/when you remove file `.nomedia` from there - all images will be reprocessed again on next analysis. Unfortunately, you cannot skip/ignore individual images, we support only ignoring folders.
 
 ***
 
-**Q:** The process stops with a message: `Out of memory: Kill process 2059 (php) score 961 or sacrifice child`
+### Q: The process stops with a message: `Out of memory: Kill process 2059 (php) score 961 or sacrifice child`
 
 **A:** This message indicates that your system ran out of free RAM memory, and the kernel decided he should stop this process to continue functioning properly.
 
@@ -36,7 +42,7 @@ See [[Performance analysis of DLib’s CNN face detection]] to better understand
 
 ***
 
-**Q:** Process stops with a message: `Error PHP imagecreatefromjpeg(): gd-jpeg: JPEG library reports unrecoverable error`
+### Q: Process stops with a message: `Error PHP imagecreatefromjpeg(): gd-jpeg: JPEG library reports unrecoverable error`
 
 **A**: This is knows issue in libgd library. It can be solved by upgrading it to version >=2.2. If you are on Debian-based system, try:
 
