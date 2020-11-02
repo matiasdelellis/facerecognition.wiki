@@ -27,7 +27,7 @@ It uses the same CNN network for face detection, but use a [68-point landmarks](
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ### Model 3
-Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_of_oriented_gradients) face detector included internally in dlib, and same landmark predictor and resnet of Model 1
+Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_of_oriented_gradients) face detector included internally in dlib, and same landmark predictor and resnet of Model 1. Note that the HOG model was training only with frontal and semi frontal faces, and find only faces with this position, therefore you will find less faces than with CNN models.
 
 #### Requirements:
 * pdlib >= 1.0.1
@@ -39,11 +39,11 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 * [dlib_face_recognition_resnet_model_v1.dat](https://github.com/davisking/dlib-models#dlib_face_recognition_resnet_model_v1datbz2)
 
 ### Model 4
-This model extends the model 1, doing a face validation with the Hog detector. Use the model 1 face detector to find as many faces as possible. However, we found that there are some faces that can cause problems, and these are correctly ignored by the HOG detector. Therefore, we go back to looking for faces using the HOG detector of Model 2, to avoid grouping the faces that can cause problems.
+This model extends the model 1, doing a face validation with the Hog detector. Use the model 1 face detector to find as many faces as possible. However, we found that there are some faces that can cause problems, and these are correctly ignored by the HOG detector. Therefore, we go back to looking for faces using the HOG detector of Model 3, to avoid grouping the faces that can cause problems.
 
 #### Requirements:
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
-* Model 1 and Model 2 previously installed since they are dependencies.
+* Model 1 and Model 3 previously installed since they are dependencies.
 
 #### Model Files:
 * [mmod_human_face_detector.dat](https://github.com/davisking/dlib-models#mmod_human_face_detectordatbz2)
