@@ -18,5 +18,6 @@ Thank you for your support, ideas, reports and translations. :smiley: :heart: :t
 ## Contributors
 
 [![muebau](https://github.com/muebau.png?size=50)](https://github.com/muebau)
+[![Cliff Albert](https://github.com/cliffalbert.png?size=50)](https://github.com/cliffalbert)
 
 Simply thank you very much!. :smile: :smiling_face_with_three_hearts: 
