@@ -11,6 +11,7 @@ wget -qO - https://repo.delellis.com.ar/repo.gpg.key | sudo apt-key add -
 apt update
 apt install php7.0-pdlib
 ```
+**Note:** You may notice that Bionic uses php 7.2 and this package is called 7.0. The package is built correctly against php 7.2, but has an wrong name. Just use the instructions as is, which is correct.
 
 ## Ubuntu Focal
 ```bash
