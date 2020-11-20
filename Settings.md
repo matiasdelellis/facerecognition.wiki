@@ -18,17 +18,22 @@ During analysis, temporary files are used to ensure homogeneity between all imag
 
 Note that this setting is limited by the [PHP memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit) setting. If you set a small memory value, you cannot analyze larger images.
 
-## Hidden settings.
+## Hidden settings
 
 There are some preferences that are not exported to the admin panel because they are advanced or experimental.
 
 * `handle_shared_files:` This _boolean_ option add support to analyze shared files. There is discussion about whether we should analyze files shared by other users, but the fundamental reason for disabling this option by default is performance. In order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth.
+* `handle_group_files:` This _boolean_ option add support to analyze folder folders files. Note that in order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth and therefore it is disabled by default.
 * `handle_external_files:` This _boolean_ option add support to analyze external files. Note that in order to analyze these images we must obtain a local copy of each file, consuming a large bandwidth and therefore it is disabled by default.
 * `min_image_size:` This _numerical_ option indicates the minimum width or height to analyze any image which is 512 by default.
 * `max_image_area:` This _numerical_ option overlays the memory configuration, indicating exactly the image size used for the analysis. You can use very small sizes to quickly analyze your entire collection for testing.
 
-### Configure it:
-
+### Configure it
 * `occ config:app:set facerecognition max_image_area --value 786432`
 * `occ config:app:set facerecognition handle_external_files --value true`
 * `occ config:app:set facerecognition handle_shared_files --value false`
+
+## Notes
+Note that if you already have the analysis finished and you enable an advanced option, you must force the process to search for new faces.
+
+* `occ user:setting USER_ID facerecognition full_image_scan_done false`
