@@ -4,6 +4,8 @@ OK, once you are sure you have all needed [[requirements|Requirements and Limita
 
 Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for some systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and to install it:
 
+Note that these packages only work with the php versions that officially accompany these distributions. If you use any external repository to have updated versions of php, you will not be able to use these packages and you must compile PDLib on your own. See [Relative eassily](#relatively-easily)
+
 ## Ubuntu Bionic
 ```bash
 echo "deb https://repo.delellis.com.ar bionic bionic" > /etc/apt/sources.list.d/20-pdlib.list
