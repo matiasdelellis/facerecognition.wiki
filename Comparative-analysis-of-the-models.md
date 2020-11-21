@@ -7,7 +7,7 @@ From a [previous analysis](https://github.com/stalker314314/dlib-cnn-face-detect
 0. Have an instance of nextcloud with this application working. Install [Netdata](https://github.com/netdata/netdata/) to obtain statistics of your installation. Install [jq](https://github.com/stedolan/jq) to parse the Json answers and GNU [bc](https://www.gnu.org/software/bc/) to perform some basic calculations.
 1. We create a new user to the Nexcloud instance. For example only 'user'.
 2. Upload some images with faces to analyze. For this analysis 274 images of _The Big Bang Theory_.. :wink: 
-3. Turn off all services that consume PHP (Apache, nginx, php-fpm). Sorry, but that makes a difference of 500mb. :sweat_smile: I.e: `sudo systemctl stop httpd php-fm`
+3. Turn off all services that consume PHP (Apache, nginx, php-fpm). Sorry, but that makes a difference of 500mb. :sweat_smile: I.e: `sudo systemctl stop httpd php-fpm`
 4. Install the model that want to analyze. `sudo -u apache php occ face:setup --model 2`
 5. Run the background task to analyze the photos also controlling the time consumed. `time sudo -u apache php occ face:background_job -u user`
 6. Meanwhile observe the memory consumption in Netdata. Don't worry, we actually automate it. :sweat_smile: 
@@ -30,7 +30,7 @@ NETDATAHOST='http://localhost:19999'
 NCUSER='user'
 
 MINMODEL='1'
-MAXMODEL='3'
+MAXMODEL='4'
 
 MINSIDE='800'
 MAXSIDE='2600'
