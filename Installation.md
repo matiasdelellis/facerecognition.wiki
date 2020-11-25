@@ -76,7 +76,7 @@ Head over to [[Usage]] to see where to start from there!
 
 We are aware that many users use Docker for their Nextcloud instances. We try to document some examples to help you quickly get started with Facerecognition using Docker.
 
-See our docker documentation [here](https://github.com/matiasdelellis/pdlib/wiki/Docker):
+See our docker documentation [here](../docker):
 
 # Hard way
 
