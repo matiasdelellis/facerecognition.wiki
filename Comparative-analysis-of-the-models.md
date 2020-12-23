@@ -1,5 +1,7 @@
 # Comparative analysis of the models
 
+**NOTE:** This analysis is pending updating to include model 4, and also to evaluate the quality of the clusters that were not originally taken into account.
+
 From a [previous analysis](https://github.com/stalker314314/dlib-cnn-face-detection-analysis) of [Branko Kokanovic](https://github.com/stalker314314) we know that there are some linearity between the area of the images and memory consumption of CNN models, so we take as reference the area of the image.
 
 ## Procedure followed here:
@@ -171,7 +173,8 @@ Area | Model 1 | Model 2 | Model 3
 
 ### First conclusions
 
-* The model 1 and model 2, practically result in exactly the same results. Therefore, between both models we **recommend model 2** that offers more information with the same requirements.
+* The model 1 and model 2, practically result in exactly the same results. ~~Therefore, between both models we **recommend model 2** that offers more information with the same requirements.~~ **EDIT:** Recently discovered some clustering errors of model 2 that were not taken into account in this analysist, and therefore it is discouraged. So, **Model 1 is recommend.**
+
 * It is true that Model 3 practically does not consume memory, but with the same image it is much slower and only finds 73% of faces.
 
 However, the most interesting thing IMHO is to compare when HOG ties the worst CNN result. 
