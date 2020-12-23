@@ -54,10 +54,10 @@ This model extends the model 1, doing a face validation with the Hog detector. U
 ## Comparison
 For details read the article [Comparative-analysis-of-the-models](https://github.com/matiasdelellis/facerecognition/wiki/Comparative-analysis-of-the-models), but here we reproduce the main conclusions.
 
-Comparation | MODEL 1 (CNN5) | MODEL 1 (CNN68) | MODEL 3 (HOG)
--- | -- | -- | --
-Faces Detected | Can find faces with very small images. | It uses the same face detector as model 1, therefore it has the same result. | Needs larger images to get the same results.
-Memory consumption | Memory consumption increases linearly according to the size of the image used. | Memory consumption increases linearly according to the size of the image used. Exactly the same as as Model 1. | Memory consumption is stable at around 100Mb regardless of the image analyzed.
-Processing time | Processing time increases linearly according to the area of the image | It is exactly the same as Model 1 | It is slightly smaller than models 1 and 2
-
+Comparation | MODEL 1 (CNN5) | MODEL 2 (CNN68) | MODEL 3 (HOG) | MODEL 4 (CNN5HOG)
+-- | -- | -- | -- | --
+Faces Detected | Can find faces with very small images. | It uses the same face detector as model 1, therefore it has the same result. | Needs larger images to get the same results. | It uses the same face detector as model 1, therefore it has the same result.
+Memory consumption | Memory consumption increases linearly according to the size of the image used. | Memory consumption increases linearly according to the size of the image used. Exactly the same as as Model 1. | Memory consumption is stable at around 100Mb regardless of the image analyzed. | Memory consumption increases linearly according to the size of the image used. Exactly the same as as Model 1.
+Processing time | Processing time increases linearly according to the area of the image | It is exactly the same as Model 1 | It is slightly smaller than models 1 and 2 | The model analyzes the image twice, using CNN and complementing it with HOG, therefore it is practically twice as slow,
+Clusters quality | High (Can have a few errors on some side faces) | Low (You can have more errors on faces that are not frontal.) | Very High (Only find fairly frontal faces) | Very High (Similar to model 3, but with many more faces)
 
