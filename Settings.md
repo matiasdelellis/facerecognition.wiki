@@ -32,6 +32,7 @@ There are some preferences that are not exported to the admin panel because they
 * `occ config:app:set facerecognition max_image_area --value 786432`
 * `occ config:app:set facerecognition handle_external_files --value true`
 * `occ config:app:set facerecognition handle_shared_files --value false`
+* `occ config:app:set facerecognition min_image_size --value 128`
 
 ## Notes
 Note that if you already have the analysis finished and you enable an advanced option, you must force the process to search for new faces.
