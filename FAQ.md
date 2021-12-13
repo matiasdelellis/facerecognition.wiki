@@ -29,6 +29,11 @@ Check out [Hardware requirements](https://github.com/matiasdelellis/facerecognit
 **A:** If you have cases like this, put empty file named `.nomedia` in root folder that you want ignored. As soon as you put it and you run next analysis, FaceRecognition app will wipe any faces found in that folder and all subfolders of that folder and run clustering again. This will affect all images in this and all subfolders of it. If/when you remove file `.nomedia` from there - all images will be reprocessed again on next analysis. Unfortunately, you cannot skip/ignore individual images, we support only ignoring folders.
 
 ***
+### Q: The process ignore some images with a message: image will be skipped because it is too small
+
+**A:** To avoid analyzing some images unnecessarily, for example audio covers, logos or in general small low-quality images, images with a side smaller than 500px are ignored by default. You can avoid it by changing the settings. See [Settings](https://github.com/matiasdelellis/facerecognition/wiki/Settings#hidden-settings)
+
+***
 
 ### Q: The process stops with a message: `Out of memory: Kill process 2059 (php) score 961 or sacrifice child`
 
