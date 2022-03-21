@@ -54,3 +54,12 @@ See [[Performance analysis of DLib’s CNN face detection]] to better understand
     sudo apt-get --only-upgrade install libgd3
 
 For reference, here is our [internal issue on this](https://github.com/matiasdelellis/facerecognition/issues/149), and here is [libgd fix](https://github.com/libgd/libgd/pull/346).
+
+***
+
+### Q: APT gpg key expired
+
+**A**: The certificate by which the debian repository packages are signed expires after two years. You must download and update the gpg key again.
+
+    wget -qO - https://repo.delellis.com.ar/repo.gpg.key | sudo apt-key add -
+    sudo apt update
