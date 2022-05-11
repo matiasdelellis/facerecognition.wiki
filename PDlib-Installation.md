@@ -1,7 +1,7 @@
 We are aware that installing this dependency is difficult for many users. To simplify this, we try to maintain a repository of precompiled packages and write good documentation about it.
 
 # Easy way
-Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for some systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and to install it:
+Ideally, you will want to use precompiled libraries. We prepared PDLib PHP library for some systems. If you have one, proceed. If you don't have it, take a look how to compile it yourself below. So, you will need to add this repo to your sources and just install it.
 
 Note that these packages only work with the php versions that officially accompany these distributions. If you use any external repository to have updated versions of php, you will not be able to use these packages and you must compile PDLib on your own. See [Relative eassily](#relatively-easily).
 
