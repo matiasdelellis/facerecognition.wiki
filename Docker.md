@@ -5,13 +5,44 @@ Below are some examples and then some steps to help you quickly get started with
 There are two variants: Debian using Apache and Alpine using PHP FPM. 
 These are based on the two options available in https://github.com/nextcloud/docker
 
+Use it as a guide to adapt it to your needs.
+
 ## Examples
 
 ### Extend nextcloud:apache
+In this example we show how to install Dlib from a repository and PDlib from source, to build a Nextcloud image with Debian and Apache.
+```
+FROM nextcloud:apache
 
-In this example we show how to install Dlib and PDlib from source to build a Nextcloud image with Debian and Apache.
-This `Dockerfile` uses [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/) to first build the binaries of Dlib and then automatically copy the binaries to the final image.
-Use it as a guide to adapt it to your needs.
+RUN apt update \
+  && apt install -y wget gnupg2 unzip
+
+# Enable repo and install dlib
+RUN echo "deb https://repo.delellis.com.ar bullseye bullseye" > /etc/apt/sources.list.d/20-pdlib.list \
+  && wget -qO - https://repo.delellis.com.ar/repo.gpg.key | apt-key add -
+RUN apt update \
+  && apt install -y libdlib-dev
+
+# Install pdlib extension
+RUN wget https://github.com/goodspb/pdlib/archive/master.zip \
+  && mkdir -p /usr/src/php/ext/ \
+  && unzip -d /usr/src/php/ext/ master.zip \
+  && rm master.zip
+RUN docker-php-ext-install pdlib-master
+
+# Increase memory limits
+RUN echo memory_limit=1024M > /usr/local/etc/php/conf.d/memory-limit.ini
+
+# These last lines are just for testing the extension.. You can delete them.
+RUN wget https://github.com/matiasdelellis/pdlib-min-test-suite/archive/master.zip \
+  && unzip -d /tmp/ master.zip \
+  && rm master.zip
+RUN cd /tmp/pdlib-min-test-suite-master \
+    && make
+```
+
+### Extend nextcloud:apache with multistage builds
+In this example we show how to install Dlib and PDlib from source to build a Nextcloud image with Debian and Apache. This other `Dockerfile` uses [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/) to first build the binaries of Dlib and then automatically copy the binaries to the final image.
 
 ```
 #
@@ -20,7 +51,6 @@ Use it as a guide to adapt it to your needs.
 FROM nextcloud:apache as builder
 
 # Build and install dlib on builder
-
 RUN apt-get update ; \
     apt-get install -y build-essential wget cmake libx11-dev libopenblas-dev
 
@@ -36,7 +66,6 @@ RUN wget -c -q https://github.com/davisking/dlib/archive/$DLIB_BRANCH.tar.gz \
     && make install
 
 # Build and install PDLib on builder
-
 ARG PDLIB_BRANCH=master
 RUN apt-get install unzip
 RUN wget -c -q https://github.com/matiasdelellis/pdlib/archive/$PDLIB_BRANCH.zip \
@@ -69,7 +98,6 @@ RUN git clone https://github.com/matiasdelellis/pdlib-min-test-suite.git \
 #
 # If pass the tests, we are able to create the final image.
 #
-
 FROM nextcloud:apache
 
 # Install dependencies to image
@@ -81,20 +109,18 @@ RUN apt-get update ; \
 
 COPY --from=builder /usr/local/lib/libdlib.so* /usr/local/lib
 
-# If is necesary take the php extention folder uncommenting the next line
+# If is necesary take the php extention folder (/usr/local/lib/php/extensions/no-debug-non-zts-20180731) uncommenting the next line
 # RUN php -i | grep extension_dir
 COPY --from=builder /usr/local/lib/php/extensions/no-debug-non-zts-20180731/pdlib.so /usr/local/lib/php/extensions/no-debug-non-zts-20180731/
 
 # Enable PDlib on final image
-
 RUN echo "extension=pdlib.so" > /usr/local/etc/php/conf.d/pdlib.ini
 
 # Increse memory limits
-
 RUN echo memory_limit=1024M > /usr/local/etc/php/conf.d/memory-limit.ini
 
-# Pdlib is already installed, now without all build dependencies.
-# You could test again if everything is correct, uncommenting the next lines
+# Pdlib is already installed now on final image without all build dependencies.
+# You could test again if everything is correct, uncommenting the next lines.
 #
 # RUN apt-get install -y git wget
 # RUN git clone https://github.com/matiasdelellis/pdlib-min-test-suite.git \
@@ -103,7 +129,7 @@ RUN echo memory_limit=1024M > /usr/local/etc/php/conf.d/memory-limit.ini
 
 #
 # At this point you meet all the dependencies to install the application
-# If is available you can skip this step and install the application from the application store
+# You can skip this step and install the application from the application store
 #
 ARG FR_BRANCH=master
 RUN apt-get install -y wget unzip nodejs npm
