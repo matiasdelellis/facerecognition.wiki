@@ -1,0 +1,67 @@
+# Face Recognition vs Recognize
+
+Since Nextcloud Hub 3 (Aka Nextcloud 25), Recognize was officially integrated as a facial recognition tool for Nextcloud. The reasons for the new development are due to the belief that this is a very complicated application to set up. However, we still defend the design decisions that we applied in this tool.
+
+Let's dismiss the arguments, and I'm just going to do a little experiment to compare both tools.
+
+## Little Comparison Experiment
+
+So, The idea was simple... Install Nextcloud 25 on a small computer, add our (super?) test suite of 2162 photos of The Big Bang Theory, and try both apps. This allowed me to check our installation guides, that of course I found a few things to fix, but in general, it works perfectly.
+
+My new "server" (After five years?):
+* Intel(R) Celeron(R) CPU N3350 @ 1.10GHz
+* 2 GB RAM and 1 GB Swap.
+* eMMC disk 8 GB for system.
+* HDD disk of 500GB for storage.
+
+I didn't lie when I said it was a small machine, right? 🙈 but for other things it is a great machine for testing it. 😬
+
+## Face Recognition
+
+First install our application. Set them with the default model (Just to follow the docs), and as the `face:setup` command suggests me a maximum of 1.2 GB of ram, just assigned 1.1 GB for caution. Then, in the settings page, also select the maximum image size that allowed me that was 1240x930px (About 1.1 megapixels), and finally just run the `face:background_job` command in a single execution until finished.
+
+At the end, speaking of raw numbers, what interests us is how many faces detect, in how many clusters I group them, and maybe how long it takes.
+
+```
+SELECT COUNT(1) FROM `oc_facerecog_faces`
+4853
+
+SELECT COUNT(1) FROM `oc_facerecog_persons`
+1773
+
+SELECT SUM(`processing_duration`)
+FROM `oc_facerecog_images`
+32335337
+```
+So, raw resume...?
+It detect 4853 faces, group them into 2443 people and it takes almost 9 hours (32335337ms/1000/60/60 = 8,982 038 056 Hrs.)
+
+### Recognize
+Then install Recognize, and without configuring anything at all (Just enabling as administrator), the process started. I have to be humble and admit that it's nice that it works so easily. 🎉 🎩
+It should be noted that practically from the beginning I could see the results in the photo application, but to make a comparison, first I prefer to talk about the hard numbers
+
+```
+SELECT COUNT(1) FROM `oc_recognize_face_detections`
+4493
+
+SELECT COUNT(1) FROM `oc_recognize_face_clusters`
+675
+
+SELECT COUNT(1) FROM `oc_recognize_face_detections`
+WHERE `cluster_id` IS NULL
+869
+```
+
+Wow, Recognize detect 4493 faces, (practically the same as our application), generated 675 clusters of similar faces as persons, and left 869 faces that he couldn't group. 
+
+### First comparison.
+* Our application needs certain settings, which scare users. Recognize works automatically. 🎉
+* Both applications detected practically the same number of faces. In our application, this result can be improved maximizing the size of temporary files (But need a bit more of RAM), and Recognize use always the original images, preventing detecting faces in small images.
+* To compare the results of number of persons detected (Initially without assigning names) we must add the clusters and the faces without grouping in Recognize (675 + 869 = 1544 persons) since our application considers the individual faces as people as well, having a similar clustering result as well.
+* Regarding the processing time, our application took 14.94 seconds (Of course with this particular configuration and hardware) for each photo (or 8,98 Hrs), and I was able to accurately track when the process would finish. As for Recognize, there is no way to know the progress of the process (I can't take it from the database). It only informs the number of remaining images, which in principle does nothing more than increase (and scares), and then decreases until it is 0. I can say that it took about 27 hours, but at this point it's unfair to compare since Face Recognize ran only once, and Recognize ran every 5 minutes with cron.
+* Our app offers something like a gallery in the user settings, and Recognize has official integration with the Photos, and the new Memories application. Honestly I can never compete with it. 😞 
+* Our application has a detailed view of the faces clustering, which allows us to validate them. Recognize by not showing you the faces it's clustering, you never know if the cluster/person is correct.
+* Our app has a side panel in Files and Photos, where you can clearly see the faces and give them names. This allows you to better know who you tag, but mainly you can assign names to faces that could not be grouped. In Recognize through photos, the image is tagged (Instead of the face) which IMHO is very confusing and error prone. In particular, there are 869 faces that are impossible to tag in recognize.. 😕
+
+### Real results
+I in particular give a lot of importance to raw numbers, clusters, individual faces and errors, however these do not reflect a real value to compare the quality of the results.
