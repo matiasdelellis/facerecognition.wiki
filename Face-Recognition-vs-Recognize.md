@@ -97,24 +97,35 @@ From here on, manual work is needed to separate the good clusters (100% correct 
 [matias@bangho-mdl FaceRecognition]$ find . -type f | wc -l
 4853
 [matias@bangho-mdl FaceRecognition]$ find Good\ clusters/ -type f | wc -l
-2511
+2504
 [matias@bangho-mdl FaceRecognition]$ find Bad\ Clusters/ -type f | wc -l
-405
+423
 [matias@bangho-mdl FaceRecognition]$ find Individual\ Clusters/ -type f | wc -l
-1937
+1926
 ```
-... and recognize.
+Calculating some percentages...
+
+Total | Good | Bad | Individual
+-- | -- | -- | --
+4853 | 2504 | 423 | 1926
+100,00 % | 51,60 % | 8,72 % | 39,69 %
+
+We have almost 9 percent of clustering errors, distributed in 23 wrong people. 😞
+This is consistent with previous research work, and using model 4 would have had much better results.. 😅
+
+**D'Oh!.** This reminds me that I never did this comparison of the 4 models. 😅 Today I start with it. 😬
+
+
+... and recognize.? 🤔
+
 ```
 [matias@bangho-mdl Recognize]$ find . -type f | wc -l
 4493
 [matias@bangho-mdl Recognize]$ find Good\ Clusters/ -type f | wc -l
-1850
+1861
 [matias@bangho-mdl Recognize]$ find Bad\ Clusters/ -type f | wc -l
-1620
-[matias@bangho-mdl Recognize]$ find Individual\ -type f | wc -l
-Individual Clusters/ Individual Faces/    
+1717
 [matias@bangho-mdl Recognize]$ find Individual\ Clusters/ -type f | wc -l
-154
-[matias@bangho-mdl Recognize]$ find Individual\ Faces/ -type f | wc -l
-869
+46
+[matias@bangho-mdl Recognize]$ find Individual\  -type f | wc -l
 ```
