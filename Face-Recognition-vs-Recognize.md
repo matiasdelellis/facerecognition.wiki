@@ -68,14 +68,15 @@ I in particular give a lot of importance to raw numbers, clusters, individual fa
 
 As I mentioned before, our application emphasizes in shows the faces to name them. This lets you know if you correctly tag the faces of a single person, or if there are faces mixed up. Recognize however, initially shows a list of faces, where when clicking shows you a list of photos, which are presumably of the same person.
 
-In our test set, it is assumed that all 5 characters are in the same picture, and clicking on any of the faces brings up a list that may initially seem correct. But doing a finer review, it seems that there are some errors. You think that the photographs are of a person, and then you find several photos where this person is not found.
+In our test suite, it is likely that all 5 actors are in the same photo, and clicking on any of the faces brings up a list that may initially seem correct. But doing a finer review, it seems that there are some errors. You think that the photographs are of a person, and then you find several photos where this person is not found.
 
-Well, Having a list of faces, it is much easier to evaluate. Face Recognition has them, (and was probably always an evaluation tool), and Recognize doesn't. If I want to compare both applications, I have to generate something to compare what really matters, and insist again only the quality of the faces clustering matters... Let's do it.? 😬 
+Well, Having a list of faces, it is much easier to evaluate. Face Recognition has them, (and sincerely always was an evaluation tool), and Recognize doesn't. So, If I want to compare both applications, I have to generate something to compare what really matters, and insist again only the quality of the faces clustering matters... Let's do it.? 😬 
 
 Finally, after thinking around a lot, I solved it by adding a new [experimental command](https://github.com/matiasdelellis/facerecognition/commit/4d309212bffc06ccb7ac9bb067a593e49ca51f41) that extracts the faces of both applications, and organizes them in folders indicating the size of the cluster, and all the ids to verify them.
 
 ```
 [matias@ecap:/var/www/html/nextcloud]$ sudo -u www-data php occ face:compare -o /tmp/FRTest
+[matias@ecap:/var/www/html/nextcloud]$
 ```
 
 As a very basic check, I check that the number of faces match in both apps.
@@ -91,7 +92,7 @@ Great, seems correct.. 😄
 Here you can see the result.
 * https://services.delellis.com.ar/data/facerecognition/FRTest.zip
 
-From here on, manual work is needed to separate the good clusters (100% correct faces) from those with an error.
+From here on, manual work is needed to separate the good clusters (absolute 100% correct faces), from those with an error.
 
 ```
 [matias@bangho-mdl FaceRecognition]$ find . -type f | wc -l
@@ -129,3 +130,17 @@ This is consistent with previous research work, and using model 4 would have had
 46
 [matias@bangho-mdl Recognize]$ find Individual\  -type f | wc -l
 ```
+
+Total | Good | Bad | Individual | Don't Clustered
+-- | -- | -- | -- | --
+4493 | 1861 | 1717 | 46 | 869
+100,00 % | 41,42 % | 38,22 % | 1,02 % | 19,34 %
+
+This is a 38 percent clustering error, distributed in 81 wrong people, 😞 and furthermore, there is a 19 percent of faces that were not clustered. 🤔 (I honestly don't know how to consider these, but in short they are faces that cannot be tagged). Of course can add some tools to fix them, but honestly, it seems like a lot of errors.
+
+**NOTE:**
+Honestly, I did all this evaluation seriously, but knowing that Recognize would have a greater number of errors, however I am surprised by such a bad result.. 😞 
+If I only told them that the process was going to give bad results just because they chose the wrong tools, but did not offer real data, it would remain an unfortunate comment.
+
+
+To be continue... 😉
