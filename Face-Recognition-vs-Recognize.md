@@ -64,4 +64,35 @@ Wow, Recognize detect 4493 faces, (practically the same as our application), gen
 * Our app has a side panel in Files and Photos, where you can clearly see the faces and give them names. This allows you to better know who you tag, but mainly you can assign names to faces that could not be grouped. In Recognize through photos, the image is tagged (Instead of the face) which IMHO is very confusing and error prone. In particular, there are 869 faces that are impossible to tag in recognize.. 😕
 
 ### Real results
-I in particular give a lot of importance to raw numbers, clusters, individual faces and errors, however these do not reflect a real value to compare the quality of the results.
+I in particular give a lot of importance to raw numbers, clusters, individual faces and errors, however these do not reflect a real value to compare the quality of the results. By definition of both applications, a person is a grouping of similar faces, which are presumed to be the same person, and the quality of the application must be defined by the quality of these clusters of faces.
+
+As I mentioned before, our application emphasizes in shows the faces to name them. This lets you know if you correctly tag the faces of a single person, or if there are faces mixed up. Recognize however, initially shows a list of faces, where when clicking shows you a list of photos, which are presumably of the same person.
+
+In our test set, it is assumed that all 5 characters are in the same picture, and clicking on any of the faces brings up a list that may initially seem correct. But doing a finer review, it seems that there are some errors. You think that the photographs are of a person, and then you find several photos where this person is not found.
+
+Well, Having a list of faces, it is much easier to evaluate. Face Recognition has them, (and was probably always an evaluation tool), and Recognize doesn't. If I want to compare both applications, I have to generate something to compare what really matters, and insist again only the quality of the faces clustering matters... Let's do it.? 😬 
+
+Finally, after thinking around a lot, I solved it by adding a new [experimental command](https://github.com/matiasdelellis/facerecognition/commit/4d309212bffc06ccb7ac9bb067a593e49ca51f41) that extracts the faces of both applications, and organizes them in folders indicating the size of the cluster, and all the ids to verify them.
+
+Here you can see the result.
+* https://services.delellis.com.ar/data/facerecognition/FRTest.zip
+
+As a very basic check, I check that the number of faces match in both apps.
+```
+[matias@bangho-mdl FRTest]$ find FaceRecognition/ -type f | wc -l
+4853
+[matias@bangho-mdl FRTest]$ find Recognize/ -type f | wc -l
+4493
+```
+Great, seems correct.. 😄 
+
+
+
+
+
+
+
+
+
+
+
