@@ -74,25 +74,47 @@ Well, Having a list of faces, it is much easier to evaluate. Face Recognition ha
 
 Finally, after thinking around a lot, I solved it by adding a new [experimental command](https://github.com/matiasdelellis/facerecognition/commit/4d309212bffc06ccb7ac9bb067a593e49ca51f41) that extracts the faces of both applications, and organizes them in folders indicating the size of the cluster, and all the ids to verify them.
 
-Here you can see the result.
-* https://services.delellis.com.ar/data/facerecognition/FRTest.zip
+```
+[matias@ecap:/var/www/html/nextcloud]$ sudo -u www-data php occ face:compare -o /tmp/FRTest
+```
 
 As a very basic check, I check that the number of faces match in both apps.
 ```
-[matias@bangho-mdl FRTest]$ find FaceRecognition/ -type f | wc -l
+[matias@ecap:/var/www/html/nextcloud]$ cd /tmp/FRTest
+[matias@ecap FRTest]$ find FaceRecognition/ -type f | wc -l
 4853
-[matias@bangho-mdl FRTest]$ find Recognize/ -type f | wc -l
+[matias@ecap FRTest]$ find Recognize/ -type f | wc -l
 4493
 ```
 Great, seems correct.. 😄 
 
+Here you can see the result.
+* https://services.delellis.com.ar/data/facerecognition/FRTest.zip
 
+From here on, manual work is needed to separate the good clusters (100% correct faces) from those with an error.
 
-
-
-
-
-
-
-
-
+```
+[matias@bangho-mdl FaceRecognition]$ find . -type f | wc -l
+4853
+[matias@bangho-mdl FaceRecognition]$ find Good\ clusters/ -type f | wc -l
+2511
+[matias@bangho-mdl FaceRecognition]$ find Bad\ Clusters/ -type f | wc -l
+405
+[matias@bangho-mdl FaceRecognition]$ find Individual\ Clusters/ -type f | wc -l
+1937
+```
+... and recognize.
+```
+[matias@bangho-mdl Recognize]$ find . -type f | wc -l
+4493
+[matias@bangho-mdl Recognize]$ find Good\ Clusters/ -type f | wc -l
+1850
+[matias@bangho-mdl Recognize]$ find Bad\ Clusters/ -type f | wc -l
+1620
+[matias@bangho-mdl Recognize]$ find Individual\ -type f | wc -l
+Individual Clusters/ Individual Faces/    
+[matias@bangho-mdl Recognize]$ find Individual\ Clusters/ -type f | wc -l
+154
+[matias@bangho-mdl Recognize]$ find Individual\ Faces/ -type f | wc -l
+869
+```
