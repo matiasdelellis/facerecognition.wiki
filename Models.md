@@ -8,6 +8,7 @@ You can list and install the models using the command `occ face:setup -m|--model
 This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_network) face detector, and another model as [5-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor that allows aligning the faces to improve its descriptor. Finally use a [Resnet](https://en.wikipedia.org/wiki/Residual_neural_network) model to get the face descriptor that is used to group similar faces.
 
 #### Requirements:
+* [PDlib extension](https://github.com/goodspb/pdlib) installed.
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
@@ -19,6 +20,7 @@ This model uses a [CNN](https://en.wikipedia.org/wiki/Convolutional_neural_netwo
 It uses the same CNN network for face detection, but use a [68-point landmarks](https://ibug.doc.ic.ac.uk/resources/facial-point-annotations/) shape predictor model to align the faces. Having this data, you can infer more information as pose estimation, expressions, drowsiness, or 3D reconstruction, however, it is outside the objectives of the application, and was discovered that it negatively affects the quality of the clustering of faces (See https://github.com/matiasdelellis/facerecognition/pull/294#issuecomment-657324077). Thus, its use is discouraged unless you specifically want this information. Finally, it also uses the same resnet to get the descriptors of the faces.
 
 #### Requirements:
+* [PDlib extension](https://github.com/goodspb/pdlib) installed.
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
@@ -30,7 +32,7 @@ It uses the same CNN network for face detection, but use a [68-point landmarks](
 Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_of_oriented_gradients) face detector included internally in dlib, and same landmark predictor and resnet of Model 1. Note that the HOG model was training only with frontal and semi frontal faces, and find only faces with this position, therefore you will find less faces than with CNN models.
 
 #### Requirements:
-* pdlib >= 1.0.1
+* [PDlib extension](https://github.com/goodspb/pdlib) installed.
 * 128 MB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 
 #### Model Files:
@@ -42,6 +44,7 @@ Use a [Histogram of Oriented Gradients](https://en.wikipedia.org/wiki/Histogram_
 This model extends the model 1, doing a face validation with the Hog detector. Use the model 1 face detector to find as many faces as possible. However, we found that there are some faces that can cause problems, and these are correctly ignored by the HOG detector. Therefore, we go back to looking for faces using the HOG detector of Model 3, to avoid grouping the faces that can cause problems.
 
 #### Requirements:
+* [PDlib extension](https://github.com/goodspb/pdlib) installed.
 * 1 GB RAM assigned as maximum memory of PHP process. See the documentation about [PHP Memory limit](https://github.com/matiasdelellis/facerecognition/wiki/PHP-memory_limit)
 * Model 1 and Model 3 previously installed since they are dependencies.
 
@@ -61,3 +64,12 @@ Memory consumption | Memory consumption increases linearly according to the size
 Processing time | Processing time increases linearly according to the area of the image | It is exactly the same as Model 1 | It is slightly smaller than models 1 and 2 | The model analyzes the image twice, using CNN and complementing it with HOG, therefore it is practically twice as slow,
 Clusters quality | High (Can have a few errors on some side faces) | Low (You can have more errors on faces that are not frontal.) | Very High (Only find fairly frontal faces) | Very High (Similar to model 3, but with many more faces)
 
+## Model 5
+The model 5, is an external model for the Nextcloud Face Recognition application. It allows to run it on an external machine, which can be faster, and thus free up important resources from the server where you have Nextcloud installed. and it allows you to install our app, without installing the pdlib extension, which can be annoying in some cases.
+Theoretically, you can create any model, with any machine learning framework (tensorflow, ONX,et.), but we provide a reference model that implements the same models that we really explained above.
+
+See:
+- https://github.com/matiasdelellis/facerecognition-external-model
+
+#### Requirements:
+- https://github.com/matiasdelellis/facerecognition-external-model#use
