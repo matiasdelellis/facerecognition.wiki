@@ -30,6 +30,10 @@ RUN wget https://github.com/goodspb/pdlib/archive/master.zip \
   && rm master.zip
 RUN docker-php-ext-install pdlib-master
 
+# Install bz2 to uncompress models
+RUN apt install -y libbz2-dev
+RUN docker-php-ext-install bz2
+
 # Increase memory limits
 RUN echo memory_limit=1024M > /usr/local/etc/php/conf.d/memory-limit.ini
 
